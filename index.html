@@ -4,7 +4,6 @@
 <head>
   <meta charset="UTF-8">
   <title>My Drum Machine - Vanilla JavaScript</title>
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
   <meta name="viewport" content="width=device-width, initial-scale=1" user-scalable="no">
   <link rel="stylesheet" href="./src/style.css">
   <script type="module" src="./src/index.js"></script>
@@ -16,11 +15,11 @@
     <div id="soundText" class="sound-text">Click Button or Press Key</div>
     <div id="pads" class="pads"></div>
     <div id="sequencer">
-      <button id="btnRecord" class="control">
-        <i class="fa fa-circle fa-1x"></i>
+      <button id="btnRecord" class="control" aria-label="Record">
+        <svg class="fa fa-circle" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>
       </button>
-      <button id="btnPlay" class="control">
-        <i class="fa fa-play fa-1x"></i>
+      <button id="btnPlay" class="control" aria-label="Play or pause">
+        <svg class="fa fa-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5L22 12 5 21.5Z"/></svg>
       </button>
       <div id="sequencer-status" class="status">Ready</div>
     </div>

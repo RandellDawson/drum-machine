@@ -172,3 +172,7 @@ button {
     margin-top: 5px;
     accent-color: #72d572;
 }
+
+#sequence-progress.paused {
+    accent-color: #e5a33d;
+}

@@ -19,7 +19,7 @@ export default class Recorder {
         this.btnPlay.disabled = true;
         updateBtns(this.sequencer.app);
         this.sequencer.showProgress(0);
-        sequencerStatus.innerText = 'Start recording in 3..';
+        sequencerStatus.innerText = 'Recording in 3...';
         let count = 2;
         const metronome = new Audio();
         metronome.src = 'sounds/metronome.wav';
@@ -29,7 +29,7 @@ export default class Recorder {
            	metronome.currentTime = 0;
           	 metronome.play();
 		  }
-            sequencerStatus.innerText +=  count + '..';
+            if (count >= 1) sequencerStatus.innerText = `Recording in ${count}...`;
             if (--count < 0) {
                 clearInterval(countDown);
                 countDown = null;
@@ -46,10 +46,10 @@ export default class Recorder {
         this.sequencer.stop();
         if (this.sequencer.waitTimes.length) {
             this.btnPlay.disabled = false;
-            sequencerStatus.innerText = 'Recorder stopped';
+            sequencerStatus.innerText = 'Recorded';
         }
         else {
-            sequencerStatus.innerText = 'Nothing recorded';
+            sequencerStatus.innerText = 'No Recording';
         }
         updateBtns(this.sequencer.app);
     }

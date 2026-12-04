@@ -23,6 +23,7 @@ class Sequencer {
     this.duration = 0;
   }
   showProgress(elapsed, total = null) {
+    if (total === null || elapsed === 0) progress.classList.remove('paused');
     const label = total === null ? formatTime(elapsed) :
       `${formatTime(elapsed)} / ${formatTime(total)}`;
     if (timeDisplay.textContent !== label) timeDisplay.textContent = label;
@@ -70,6 +71,7 @@ class Sequencer {
   run() {
     clearTimeout(this.timer);
     clearFlashes();
+    progress.classList.remove('paused');
     this.started = performance.now() - this.position;
     this.trackProgress();
     const next = () => {
@@ -92,12 +94,14 @@ class Sequencer {
   pause() {
     if (this.started !== null) this.position = performance.now() - this.started;
     this.showProgress(Math.min(this.position, this.duration), this.duration);
-    this.finish('Player paused');
+    progress.classList.add('paused');
+    this.finish('Paused');
   }
   end() {
     this.showProgress(this.duration, this.duration);
     this.resetPosition();
-    this.finish('Player stopped');
+    progress.classList.remove('paused');
+    this.finish('Completed');
   }
   finish(status) {
     this.stopProgress();

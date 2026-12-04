@@ -1,4 +1,4 @@
-import { playSound } from './sounds.js';
+import { sounds } from './sounds.js';
 import { sequencerStatus } from './sequencer.js';
 import { handleClick, updateProps, updateBtns } from './btn.js';
 
@@ -26,6 +26,7 @@ export default class Player {
     }
 
     play(id) {
-        playSound(id);
+        sounds[id].currentTime = 0;
+        sounds[id].play();
     }
 };

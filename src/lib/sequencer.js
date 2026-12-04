@@ -1,62 +1,55 @@
+import { clearFlashes } from './app-utils';
 const sequencerStatus = document.getElementById('sequencer-status');
 
 class Sequencer {
-  constructor() {
+  constructor(app) {
+    this.app = app;
     this.times = [];
     this.waitTimes = [];
-    this.intervals = [];
+    this.timer = null;
+    this.recording = false;
   }
-
   start() {
     this.times = [];
-    this.startTime = new Date();
+    this.startTime = performance.now();
+    this.recording = true;
   }
-
   stop() {
-    this.endTime = new Date();
-    this.waitTimes = this.generate();
+    this.recording = false;
+    this.waitTimes = this.times.slice();
   }
-
   addTime(sound) {
-    this.times.push([sound, new Date()]);
+    if (this.recording) this.times.push([sound, performance.now() - this.startTime]);
   }
-
-  generate() {
-    let currTime = this.startTime;
-    return this.times.reduce((waitTimes, [letter, time]) => {
-      waitTimes.push([letter, time - currTime]);
-      currTime = time;
-      return waitTimes;
-    }, []);
-  }
-
   run() {
-    let nextWaitTime = 0;
-    for (let i in this.waitTimes) {
-      const [letter, time] = this.waitTimes[i]
-      nextWaitTime += time;
-      const timeout = setTimeout(() => {
-        // player.play(letter);
-        this.updatePlayer(letter);
-        clearTimeout(timeout);
-        if (i == this.waitTimes.length - 1) {
-          setTimeout(this.end.bind(this), 500); // bind sequencer end method
-        }
-      }, nextWaitTime);
-      this.intervals.push(timeout);
-    }
+    clearTimeout(this.timer);
+    clearFlashes();
+    const started = performance.now();
+    let index = 0;
+    const next = () => {
+      if (!this.app.player.on) return;
+      if (index === this.waitTimes.length) {
+        this.timer = setTimeout(() => this.end(), 500);
+        return;
+      }
+      const [letter, offset] = this.waitTimes[index++];
+      this.timer = setTimeout(() => {
+        if (!this.app.player.on) return;
+        this.app.updatePlayer(letter);
+        next();
+      }, Math.max(0, started + offset - performance.now()));
+    };
+    next();
   }
-
   end() {
-    for (let i in this.intervals) {
-      clearInterval(this.intervals[i]);
-    }
-    this.intervals = []; // empty interval ids or will keep growing
-    this.recorder.btn.disabled = false;
-    this.player.on = false;
-    updateBtns();
+    clearTimeout(this.timer);
+    this.timer = null;
+    clearFlashes();
+    this.app.recorder.btn.disabled = false;
+    this.app.player.on = false;
+    this.app.player.btn.updateProps();
+    this.app.recorder.btn.updateProps();
     sequencerStatus.innerText = 'Player stopped';
   }
 }
-
 export { Sequencer, sequencerStatus };

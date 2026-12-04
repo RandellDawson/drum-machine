@@ -16,7 +16,7 @@ export default class Player {
 
     start() {
         this.btnRecord.disabled = true;
-        updateBtns();
+        updateBtns(this.sequencer.app);
         sequencerStatus.innerText = 'Playing...';
         this.sequencer.run();
     }

@@ -69,7 +69,8 @@ button {
     color: red;
 }
 
-.drum-pad.on {
+.drum-pad.on,
+.drum-pad.playback-on {
     border: 1px thin black;
     border-top: 2px solid #898989;
     border-left: 2px solid #898989;

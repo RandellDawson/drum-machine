@@ -1,7 +1,7 @@
 import { drumPads } from './sounds';
 
 export default class Pads {
-    constructor() {
+    constructor(updatePlayer) {
         this.pads = document.querySelector('.pads');
         this.pads.innerHTML = this.create();
         this.pads.addEventListener('mousedown', function ({ target: { id: letter } }) {

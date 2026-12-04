@@ -15,9 +15,9 @@ const updateProps = function() {
     }
 };
 
-const updateBtns = () => {
-    this.player.btn.updateProps();
-    this.recorder.btn.updateProps();
+const updateBtns = (app) => {
+    app.player.btn.updateProps();
+    app.recorder.btn.updateProps();
 };
 
 const handleClick = function() {

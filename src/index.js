@@ -8,14 +8,12 @@ import updatePlayer from './lib/app-utils';
 
 class DrumMachine {
   constructor() {
-    this.sequencer = new Sequencer();
-    this.recorder = new Recorder();
-    this.player = new Player();
-    this.pads = new Pads();
     this.updatePlayer = updatePlayer.bind(this);
-    this.createEventListeners = createEventListeners.bind(this);
+    this.sequencer = new Sequencer(this);
+    this.recorder = new Recorder(this.sequencer);
+    this.player = new Player(this.sequencer);
+    this.pads = new Pads(this.updatePlayer);
+    createEventListeners.call(this);
   }
 }
-
-const app = new DrumMachine();
-app.createEventListeners();
+new DrumMachine();

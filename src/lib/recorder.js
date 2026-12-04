@@ -16,6 +16,8 @@ export default class Recorder {
 
     start() {
         this.btn.disabled = true;
+        this.btnPlay.disabled = true;
+        updateBtns(this.sequencer.app);
         sequencerStatus.innerText = 'Start recording in 3..';
         let count = 2;
         const metronome = new Audio();
@@ -32,7 +34,7 @@ export default class Recorder {
                 countDown = null;
                 this.btn.disabled = false;
                 this.btnPlay.disabled = true;
-                updateBtns();
+                updateBtns(this.sequencer.app);
                 sequencerStatus.innerText = 'Recording...';
                 this.sequencer.start();
             }
@@ -48,6 +50,6 @@ export default class Recorder {
         else {
             sequencerStatus.innerText = 'Nothing recorded';
         }
-        updateBtns();
+        updateBtns(this.sequencer.app);
     }
 };

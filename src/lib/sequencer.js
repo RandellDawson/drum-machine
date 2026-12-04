@@ -8,8 +8,15 @@ class Sequencer {
     this.waitTimes = [];
     this.timer = null;
     this.recording = false;
+    this.resetPosition();
+  }
+  resetPosition() {
+    this.index = 0;
+    this.position = 0;
+    this.started = null;
   }
   start() {
+    this.resetPosition();
     this.times = [];
     this.startTime = performance.now();
     this.recording = true;
@@ -24,24 +31,33 @@ class Sequencer {
   run() {
     clearTimeout(this.timer);
     clearFlashes();
-    const started = performance.now();
-    let index = 0;
+    this.started = performance.now() - this.position;
     const next = () => {
       if (!this.app.player.on) return;
-      if (index === this.waitTimes.length) {
-        this.timer = setTimeout(() => this.end(), 500);
+      if (this.index === this.waitTimes.length) {
+        const endOffset = this.waitTimes[this.index - 1][1] + 500;
+        this.timer = setTimeout(() => this.end(), Math.max(0, this.started + endOffset - performance.now()));
         return;
       }
-      const [letter, offset] = this.waitTimes[index++];
+      const [letter, offset] = this.waitTimes[this.index];
       this.timer = setTimeout(() => {
         if (!this.app.player.on) return;
+        this.index++;
         this.app.updatePlayer(letter);
         next();
-      }, Math.max(0, started + offset - performance.now()));
+      }, Math.max(0, this.started + offset - performance.now()));
     };
     next();
   }
+  pause() {
+    if (this.started !== null) this.position = performance.now() - this.started;
+    this.finish('Player paused');
+  }
   end() {
+    this.resetPosition();
+    this.finish('Player stopped');
+  }
+  finish(status) {
     clearTimeout(this.timer);
     this.timer = null;
     clearFlashes();
@@ -49,7 +65,8 @@ class Sequencer {
     this.app.player.on = false;
     this.app.player.btn.updateProps();
     this.app.recorder.btn.updateProps();
-    sequencerStatus.innerText = 'Player stopped';
+    this.started = null;
+    sequencerStatus.innerText = status;
   }
 }
 export { Sequencer, sequencerStatus };

@@ -22,7 +22,7 @@ export default class Player {
     }
 
     stop() {
-        this.sequencer.end();
+        this.sequencer.pause();
     }
 
     play(id) {

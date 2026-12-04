@@ -154,7 +154,8 @@ button {
     color: black;
     border-radius: 5px;
     padding: 5px;
-    flex: 1;
+    flex: 0 1 150px;
+    min-width: 0;
 }
 
 .sequence-progress {

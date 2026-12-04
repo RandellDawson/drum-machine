@@ -1,6 +1,16 @@
 import { clearFlashes } from './app-utils.js';
 const sequencerStatus = document.getElementById('sequencer-status');
 
+const timeDisplay = document.getElementById('sequence-time');
+const progress = document.getElementById('sequence-progress');
+
+function formatTime(ms) {
+  const tenths = Math.floor(Math.max(0, ms) / 100);
+  const minutes = String(Math.floor(tenths / 600)).padStart(2, '0');
+  const seconds = String(Math.floor(tenths / 10) % 60).padStart(2, '0');
+  return `${minutes}:${seconds}.${tenths % 10}`;
+}
+
 class Sequencer {
   constructor(app) {
     this.app = app;
@@ -9,6 +19,31 @@ class Sequencer {
     this.timer = null;
     this.recording = false;
     this.resetPosition();
+    this.progressFrame = null;
+    this.duration = 0;
+  }
+  showProgress(elapsed, total = null) {
+    const label = total === null ? formatTime(elapsed) :
+      `${formatTime(elapsed)} / ${formatTime(total)}`;
+    if (timeDisplay.textContent !== label) timeDisplay.textContent = label;
+    progress.max = total || 1;
+    progress.value = total ? Math.min(elapsed, total) : 0;
+  }
+  stopProgress() {
+    cancelAnimationFrame(this.progressFrame);
+    this.progressFrame = null;
+  }
+  trackProgress() {
+    this.stopProgress();
+    const tick = () => {
+      if (this.recording) {
+        this.showProgress(performance.now() - this.startTime);
+      } else if (this.started !== null) {
+        this.showProgress(Math.min(this.duration, performance.now() - this.started), this.duration);
+      } else return;
+      this.progressFrame = requestAnimationFrame(tick);
+    };
+    tick();
   }
   resetPosition() {
     this.index = 0;
@@ -20,10 +55,14 @@ class Sequencer {
     this.times = [];
     this.startTime = performance.now();
     this.recording = true;
+    this.trackProgress();
   }
   stop() {
     this.recording = false;
     this.waitTimes = this.times.slice();
+    this.stopProgress();
+    this.duration = this.waitTimes.length ? this.waitTimes[this.waitTimes.length - 1][1] + 500 : 0;
+    this.showProgress(0, this.duration);
   }
   addTime(sound) {
     if (this.recording) this.times.push([sound, performance.now() - this.startTime]);
@@ -32,10 +71,11 @@ class Sequencer {
     clearTimeout(this.timer);
     clearFlashes();
     this.started = performance.now() - this.position;
+    this.trackProgress();
     const next = () => {
       if (!this.app.player.on) return;
       if (this.index === this.waitTimes.length) {
-        const endOffset = this.waitTimes[this.index - 1][1] + 500;
+        const endOffset = this.duration;
         this.timer = setTimeout(() => this.end(), Math.max(0, this.started + endOffset - performance.now()));
         return;
       }
@@ -51,13 +91,16 @@ class Sequencer {
   }
   pause() {
     if (this.started !== null) this.position = performance.now() - this.started;
+    this.showProgress(Math.min(this.position, this.duration), this.duration);
     this.finish('Player paused');
   }
   end() {
+    this.showProgress(this.duration, this.duration);
     this.resetPosition();
     this.finish('Player stopped');
   }
   finish(status) {
+    this.stopProgress();
     clearTimeout(this.timer);
     this.timer = null;
     clearFlashes();

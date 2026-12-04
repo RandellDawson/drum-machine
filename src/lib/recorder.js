@@ -18,6 +18,7 @@ export default class Recorder {
         this.btn.disabled = true;
         this.btnPlay.disabled = true;
         updateBtns(this.sequencer.app);
+        this.sequencer.showProgress(0);
         sequencerStatus.innerText = 'Start recording in 3..';
         let count = 2;
         const metronome = new Audio();

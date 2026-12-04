@@ -156,3 +156,18 @@ button {
     padding: 5px;
     flex: 1;
 }
+
+.sequence-progress {
+    margin: 10px 10px 0;
+    font-variant-numeric: tabular-nums;
+    font-family: sans-serif;
+    font-size: 14px;
+}
+
+#sequence-progress {
+    display: block;
+    width: 100%;
+    height: 10px;
+    margin-top: 5px;
+    accent-color: #72d572;
+}

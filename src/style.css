@@ -176,3 +176,11 @@ button {
 #sequence-progress.paused {
     accent-color: #e5a33d;
 }
+
+/* Local control icons, sized to match the original icon font. */
+.control svg {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    fill: currentColor;
+}

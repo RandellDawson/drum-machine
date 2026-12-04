@@ -1,4 +1,4 @@
-import { drumPads } from './sounds';
+import { drumPads } from './sounds.js';
 
 export default class Pads {
     constructor(updatePlayer) {

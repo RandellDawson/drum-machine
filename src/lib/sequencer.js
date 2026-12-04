@@ -1,4 +1,4 @@
-import { clearFlashes } from './app-utils';
+import { clearFlashes } from './app-utils.js';
 const sequencerStatus = document.getElementById('sequencer-status');
 
 class Sequencer {

@@ -1,5 +1,5 @@
-import { sequencerStatus } from './sequencer';
-import { handleClick, updateProps, updateBtns } from './btn';
+import { sequencerStatus } from './sequencer.js';
+import { handleClick, updateProps, updateBtns } from './btn.js';
 
 export default class Recorder {
     constructor(sequencer) {

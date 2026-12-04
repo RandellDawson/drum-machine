@@ -1,4 +1,4 @@
-import { drumPads } from './sounds';
+import { drumPads } from './sounds.js';
 
 const triggers = ['Q', 'E', 'Z', 'X'];
 const padTimers = new Map();

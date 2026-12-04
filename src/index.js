@@ -1,10 +1,9 @@
-import './style.css';
-import createEventListeners from './lib/keyEvents';
-import { Sequencer } from './lib/sequencer';
-import Player from './lib/player';
-import Recorder from './lib/recorder';
-import Pads from './lib/pads';
-import updatePlayer from './lib/app-utils';
+import createEventListeners from './lib/keyEvents.js';
+import { Sequencer } from './lib/sequencer.js';
+import Player from './lib/player.js';
+import Recorder from './lib/recorder.js';
+import Pads from './lib/pads.js';
+import updatePlayer from './lib/app-utils.js';
 
 class DrumMachine {
   constructor() {

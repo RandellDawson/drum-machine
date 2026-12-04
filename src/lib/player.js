@@ -1,6 +1,6 @@
-import { sounds } from './sounds';
-import { sequencerStatus } from './sequencer';
-import { handleClick, updateProps, updateBtns } from './btn';
+import { sounds } from './sounds.js';
+import { sequencerStatus } from './sequencer.js';
+import { handleClick, updateProps, updateBtns } from './btn.js';
 
 export default class Player {
     constructor(sequencer) {

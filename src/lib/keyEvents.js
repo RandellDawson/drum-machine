@@ -1,4 +1,4 @@
-import { drumPads } from './sounds';
+import { drumPads } from './sounds.js';
 export default function createEventListeners() {
   const held = new Set();
   window.addEventListener('keydown', event => {
